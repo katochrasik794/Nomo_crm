@@ -1,0 +1,97 @@
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
+const cryptoAssets = [
+  { name: "Polkadot", symbol: "DOT/USD", price: "$3.361", change: "+16.78%" },
+  { name: "Dogecoin", symbol: "DOGE/USD", price: "$0.20391", change: "+4.21%" },
+  { name: "Ethereum", symbol: "ETH/USD", price: "$4,051.95", change: "+3.09%" },
+  { name: "Solana", symbol: "SOL/USD", price: "$199.47", change: "+3.72%" },
+  { name: "Bitcoin", symbol: "BTC/USD", price: "$57,126.35", change: "+2.50%" },
+  { name: "Litecoin", symbol: "LTC/USD", price: "$174.00", change: "+1.80%" },
+  { name: "Ripple", symbol: "XRP/USD", price: "$1.15", change: "-1.10%" },
+  { name: "Cardano", symbol: "ADA/USD", price: "$1.89", change: "+0.85%" },
+  { name: "Chainlink", symbol: "LINK/USD", price: "$29.58", change: "-2.05%" },
+  { name: "Avalanche", symbol: "AVAX/USD", price: "$56.23", change: "+2.15%" },
+  { name: "Polygon", symbol: "MATIC/USD", price: "$1.22", change: "+1.95%" },
+  { name: "Shiba Inu", symbol: "SHIB/USD", price: "$0.000045", change: "+3.24%" },
+  { name: "Tezos", symbol: "XTZ/USD", price: "$4.23", change: "-0.80%" },
+  { name: "Stellar", symbol: "XLM/USD", price: "$0.34", change: "+2.50%" },
+  { name: "Uniswap", symbol: "UNI/USD", price: "$26.87", change: "+5.00%" },
+  { name: "VeChain", symbol: "VET/USD", price: "$0.12", change: "+4.55%" },
+  { name: "Monero", symbol: "XMR/USD", price: "$230.90", change: "-1.20%" },
+  { name: "Aave", symbol: "AAVE/USD", price: "$424.40", change: "+7.10%" },
+  { name: "Cosmos", symbol: "ATOM/USD", price: "$29.51", change: "+3.10%" },
+];
+
+const CryptoHeroSection = () => {
+  const [searchQuery, setSearchQuery] = useState("");
+  const navigate = useNavigate();
+
+  const filteredAssets = cryptoAssets.filter((asset) =>
+    asset.name.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  const handleCardClick = (crypto) => {
+    navigate(`/crypto/${crypto.name}`, { state: crypto });
+  };
+
+  return (
+    <div className="py-10">
+      <div className="container mx-auto px-4">
+        <h1 className="text-3xl md:text-4xl lg:text-5xl font-semibold mb-2">
+          Invest in 1000+ assets
+        </h1>
+        <p className="text-lg text-gray-600 mb-6">
+          Explore the hottest assets and find the ones you would like to invest in.
+        </p>
+
+        {/* Search */}
+        <input
+          type="text"
+          placeholder="Search by asset name or ticker..."
+          className="w-full p-4 mb-8 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+        />
+
+        {/* Crypto Cards */}
+        <div className="flex overflow-x-scroll space-x-4 pb-4 hide-scrollbar">
+          {filteredAssets.map((asset, index) => (
+            <div
+              key={index}
+              onClick={() => handleCardClick(asset)}
+              className="flex-none bg-white p-6 rounded-lg shadow-lg w-60 min-w-[350px] cursor-pointer hover:scale-105 transition-transform duration-200"
+            >
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center">
+                  <div className="w-10 h-10 flex items-center justify-center rounded-full bg-blue-100 text-blue-600 font-bold text-lg mr-4">
+                    {asset.name.charAt(0).toUpperCase()}
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold">{asset.name}</h3>
+                    <p className="text-sm text-gray-500">{asset.symbol}</p>
+                  </div>
+                </div>
+
+                <div className="text-right">
+                  <div className="text-xl font-bold">{asset.price}</div>
+                  <div
+                    className={`text-sm ${
+                      asset.change.includes("-")
+                        ? "text-red-600"
+                        : "text-green-600"
+                    }`}
+                  >
+                    {asset.change}
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default CryptoHeroSection;
